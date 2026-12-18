@@ -52,7 +52,7 @@ public class Libro extends ItemBiblioteca {
     @Override
     public boolean devolver(Usuario u) {
         this.setEstado(EstadoItem.DISPONIBLE);
-        u.setPrestados(u.getPrestados()[u.getLenPrestados()]);
+        u.setPrestados(u.getPrestados()[u.getLenPrestados()] = null);
         u.setLenPrestados(u.getLenPrestados() - 1);
         return true;
     }

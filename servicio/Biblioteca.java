@@ -63,6 +63,14 @@ public class Biblioteca {
                break;
             }
             case "5" -> {
+               System.out.println("----------------------------------------------");
+               System.out.print("Ingrese id del usuario: ");
+               idUsuario = sc.nextInt();
+               System.out.println("----------------------------------------------");
+               System.out.print("Ingrese id del item: ");
+               idItem = sc.nextInt();
+               sc.nextLine();
+               devolverItem(idItem, idUsuario);
                break;
             }
             case "6" -> {
@@ -165,7 +173,7 @@ public class Biblioteca {
             i = items[j];
          }
       }
-      if (i != null && u != null) {
+      if (i != null && u != null && i.getEstado() == EstadoItem.DISPONIBLE && u.getLenPrestados() < 3) {
          System.out.println("----------------------------------------------");
          System.out.println("Préstamo realizado con éxito");
          i.prestar(u);
@@ -180,6 +188,28 @@ public class Biblioteca {
    }
 
    public void devolverItem(int idItem, int diasRetraso) {
+      for (int j = 0; j < lenUsuarios; j++) {
+         if (usuarios[j].getId() == idUsuario) {
+            u = usuarios[j];
+         }
+      }
+      for (int j = 0; j < lenItems; j++) {
+         if (items[j].getId() == idItem) {
+            i = items[j];
+         }
+      }
+      if (i != null && u != null) {
+         System.out.println("----------------------------------------------");
+         System.out.println("Devolución realizada con éxito");
+         i.devolver(u);
+         System.out.println("----------------------------------------------");
+         System.out.println("Material devuelto");
+         System.out.println("----------------------------------------------");
+         System.out.println(i);
+      } else {
+         System.out.println("----------------------------------------------");
+         System.out.println("Devolución fallida");
+      }
    }
 
    public void listarDisponibles() {
