@@ -47,7 +47,7 @@ public class Libro extends ItemBiblioteca{
     }
 
     @Override
-    public boolean devolver() {
+    public boolean devolver(Usuario u) {
         return true;
     }
 
