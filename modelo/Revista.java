@@ -33,11 +33,17 @@ public class Revista extends ItemBiblioteca {
 
     @Override
     public boolean prestar(Usuario u) {
+        this.setEstado(EstadoItem.PRESTADO);
+        u.setPrestados(u.getPrestados()[u.getLenPrestados()] = this);
+        u.setLenPrestados(u.getLenPrestados() + 1);
         return true;
     }
 
     @Override
     public boolean devolver(Usuario u) {
+        this.setEstado(EstadoItem.DISPONIBLE);
+        u.setPrestados(u.getPrestados()[u.getLenPrestados()]);
+        u.setLenPrestados(u.getLenPrestados() - 1);
         return true;
     }
 

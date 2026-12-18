@@ -49,4 +49,9 @@ public class Usuario {
     public void setLenPrestados(int lenPrestados) {
         this.lenPrestados = lenPrestados;
     }
+
+    @Override
+    public String toString() {
+        return this.getNombre() + this.prestados[0];
+    }
 }

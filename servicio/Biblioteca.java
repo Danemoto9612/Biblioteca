@@ -23,6 +23,10 @@ public class Biblioteca {
    private int lenItems = 0;
    private Usuario[] usuarios = new Usuario[20];
    private int lenUsuarios = 0;
+   private int idUsuario;
+   private int idItem;
+   Usuario u;
+   ItemBiblioteca i;
 
    public void menuPrincipal() {
       while (bandera) {
@@ -48,6 +52,14 @@ public class Biblioteca {
                break;
             }
             case "4" -> {
+               System.out.println("----------------------------------------------");
+               System.out.print("Ingrese id del usuario: ");
+               idUsuario = sc.nextInt();
+               System.out.println("----------------------------------------------");
+               System.out.print("Ingrese id del item: ");
+               idItem = sc.nextInt();
+               sc.nextLine();
+               prestarItem(idItem, idUsuario);
                break;
             }
             case "5" -> {
@@ -143,9 +155,28 @@ public class Biblioteca {
    }
 
    public void prestarItem(int idItem, int idUsuario) {
-      Usuario u;
-      ItemBiblioteca item;
-      
+      for (int j = 0; j < lenUsuarios; j++) {
+         if (usuarios[j].getId() == idUsuario) {
+            u = usuarios[j];
+         }
+      }
+      for (int j = 0; j < lenItems; j++) {
+         if (items[j].getId() == idItem) {
+            i = items[j];
+         }
+      }
+      if (i != null && u != null) {
+         System.out.println("----------------------------------------------");
+         System.out.println("Préstamo realizado con éxito");
+         i.prestar(u);
+         System.out.println("----------------------------------------------");
+         System.out.println("Material prestado");
+         System.out.println("----------------------------------------------");
+         System.out.println(i);
+      } else {
+         System.out.println("----------------------------------------------");
+         System.out.println("Préstamo fallido");
+      }
    }
 
    public void devolverItem(int idItem, int diasRetraso) {
