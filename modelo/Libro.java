@@ -1,11 +1,11 @@
 package modulo2.biblioteca.modelo;
 
-public class Libro extends ItemBiblioteca{
+public class Libro extends ItemBiblioteca {
     private String autor;
     private String isbn;
     private int diasRetraso = 0;
     private final int MULTA = 500;
-    
+
     public Libro(String titulo, int annio, String autor, String isbn) {
         super(titulo, annio);
         this.autor = autor;
@@ -31,7 +31,7 @@ public class Libro extends ItemBiblioteca{
     public void setIsbn(String isbn) {
         this.isbn = isbn;
     }
-    
+
     public void setDiasRetraso(int diasRetraso) {
         this.diasRetraso = diasRetraso;
     }
@@ -53,6 +53,7 @@ public class Libro extends ItemBiblioteca{
 
     @Override
     public String toString() {
-        return super.getId() + " - " + super.getTitulo() + " - " + this.getAutor() + " - " + super.getAnnio() + " - LIBRO";
+        return super.getId() + " - " + super.getTitulo() + " - " + this.getAutor() + " - " + super.getAnnio()
+                + " - LIBRO";
     }
 }

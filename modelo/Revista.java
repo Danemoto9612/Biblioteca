@@ -21,7 +21,7 @@ public class Revista extends ItemBiblioteca {
     public void setDiasRetraso(int diasRetraso) {
         this.diasRetraso = diasRetraso;
     }
-    
+
     public void setNumeroEdicion(int numeroEdicion) {
         this.numeroEdicion = numeroEdicion;
     }
@@ -43,6 +43,7 @@ public class Revista extends ItemBiblioteca {
 
     @Override
     public String toString() {
-        return super.getId() + " - " + super.getTitulo() + " - " + super.getAnnio() + " - " + this.getNumeroEdicion() + " - REVISTA";
+        return super.getId() + " - " + super.getTitulo() + " - " + super.getAnnio() + " - " + this.getNumeroEdicion()
+                + " - REVISTA";
     }
 }
