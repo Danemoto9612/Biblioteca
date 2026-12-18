@@ -40,4 +40,9 @@ public class Revista extends ItemBiblioteca {
     public boolean devolver() {
         return true;
     }
+
+    @Override
+    public String toString() {
+        return super.getId() + " - " + super.getTitulo() + " - " + super.getAnnio() + " - " + this.getNumeroEdicion() + " - REVISTA";
+    }
 }

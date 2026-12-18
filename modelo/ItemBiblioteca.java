@@ -1,7 +1,7 @@
 package modulo2.biblioteca.modelo;
 
 public abstract class ItemBiblioteca implements IPrestable{
-    private int contador = 1;
+    private static int contador = 1;
     private final int id;
     private String titulo;
     private int annio;

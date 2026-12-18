@@ -1,7 +1,7 @@
 package modulo2.biblioteca.modelo;
 
 public class Usuario {
-    private int contador = 0;
+    private static int contador = 1;
     private final int id;
     private String nombre;
     private String email;

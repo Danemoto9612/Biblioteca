@@ -2,6 +2,7 @@ package modulo2.biblioteca.servicio;
 
 import java.util.Scanner;
 
+import modulo2.biblioteca.modelo.EstadoItem;
 import modulo2.biblioteca.modelo.ItemBiblioteca;
 import modulo2.biblioteca.modelo.Usuario;
 import modulo2.biblioteca.modelo.Libro;
@@ -15,6 +16,8 @@ public class Biblioteca {
    private String autor;
    private String isbn;
    private int numeroEdicion;
+   private String nombre;
+   private String email;
    private boolean bandera = true;
    private ItemBiblioteca[] items = new ItemBiblioteca[20];
    private int lenItems = 0;
@@ -33,44 +36,71 @@ public class Biblioteca {
          opcion = sc.nextLine();
          switch (opcion) {
             case "1" -> {
-               System.out.println("----------------------------------------------");
-               System.out.println("A G R E G A R  L I B R O");
-               System.out.println("----------------------------------------------");
-               System.out.print("Ingrese título: ");
-               titulo = sc.nextLine();
-               System.out.print("Ingrese annio: ");
-               annio = sc.nextInt();
-               sc.nextLine();
-               System.out.print("Ingrese autor: ");
-               autor = sc.nextLine();
-               System.out.print("Ingrese ISBN: ");
-               isbn = sc.nextLine();
-               Libro nuevoLibro = new Libro(titulo, annio, autor, isbn);
-               items[lenItems] = nuevoLibro;
-               lenItems++;
-               System.out.println("----------------------------------------------");
-               System.out.println("Libro guardado con éxito");
+               if (lenItems < 20) {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("A G R E G A R  L I B R O");
+                  System.out.println("----------------------------------------------");
+                  System.out.print("Ingrese título: ");
+                  titulo = sc.nextLine();
+                  System.out.print("Ingrese annio: ");
+                  annio = sc.nextInt();
+                  sc.nextLine();
+                  System.out.print("Ingrese autor: ");
+                  autor = sc.nextLine();
+                  System.out.print("Ingrese ISBN: ");
+                  isbn = sc.nextLine();
+                  Libro nuevoLibro = new Libro(titulo, annio, autor, isbn);
+                  items[lenItems] = nuevoLibro;
+                  lenItems++;
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Libro guardado con éxito");
+               } else {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Base de datos llena");
+               }
                break;
             }
             case "2" -> {
-               System.out.println("----------------------------------------------");
-               System.out.println("A G R E G A R  R E V I S T A");
-               System.out.println("----------------------------------------------");
-               System.out.print("Ingrese título: ");
-               titulo = sc.nextLine();
-               System.out.print("Ingrese annio: ");
-               annio = sc.nextInt();
-               System.out.print("Ingrese numero de edición: ");
-               numeroEdicion = sc.nextInt();
-               sc.nextLine();
-               Revista nuevaRevista = new Revista(titulo, annio, numeroEdicion);
-               items[lenItems] = nuevaRevista;
-               lenItems++;
-               System.out.println("----------------------------------------------");
-               System.out.println("Revista guardada con éxito");
+               if (lenItems < 20) {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("A G R E G A R  R E V I S T A");
+                  System.out.println("----------------------------------------------");
+                  System.out.print("Ingrese título: ");
+                  titulo = sc.nextLine();
+                  System.out.print("Ingrese annio: ");
+                  annio = sc.nextInt();
+                  System.out.print("Ingrese numero de edición: ");
+                  numeroEdicion = sc.nextInt();
+                  sc.nextLine();
+                  Revista nuevaRevista = new Revista(titulo, annio, numeroEdicion);
+                  items[lenItems] = nuevaRevista;
+                  lenItems++;
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Revista guardada con éxito");
+               } else {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Base de datos llena");
+               }
                break;
             }
             case "3" -> {
+               if (lenUsuarios < 20) {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("R E G I S T R A R  U S U A R I O  N U E V O");
+                  System.out.println("----------------------------------------------");
+                  System.out.print("Ingrese nombre: ");
+                  nombre = sc.nextLine();
+                  System.out.print("Ingrese email: ");
+                  email = sc.nextLine();
+                  Usuario nuevoUsuario = new Usuario(nombre, email);
+                  usuarios[lenUsuarios] = nuevoUsuario;
+                  lenUsuarios++;
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Usuario registrado con éxito");
+               } else {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Base de datos llena");
+               }
                break;
             }
             case "4" -> {
@@ -80,6 +110,19 @@ public class Biblioteca {
                break;
             }
             case "6" -> {
+               System.out.println("----------------------------------------------");
+               System.out.println("M A T E R I A L  D I S P O N I B L E");
+               if (lenItems > 0) {
+                  System.out.println("----------------------------------------------");
+                  for (int i = 0; i < lenItems; i++) {
+                     if (items[i].getEstado() == EstadoItem.DISPONIBLE) {
+                        System.out.println(items[i]);
+                     }
+                  }
+               } else {
+                  System.out.println("----------------------------------------------");
+                  System.out.println("Base de datos sin material registrado");
+               }
                break;
             }
             case "7" -> {

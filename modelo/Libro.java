@@ -50,4 +50,9 @@ public class Libro extends ItemBiblioteca{
     public boolean devolver() {
         return true;
     }
+
+    @Override
+    public String toString() {
+        return super.getId() + " - " + super.getTitulo() + " - " + this.getAutor() + " - " + super.getAnnio() + " - LIBRO";
+    }
 }
