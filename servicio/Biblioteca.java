@@ -143,23 +143,41 @@ public class Biblioteca {
    }
 
    public void prestarItem(int idItem, int idUsuario) {
+      Usuario u;
+      ItemBiblioteca item;
+      
    }
 
    public void devolverItem(int idItem, int diasRetraso) {
    }
 
    public void listarDisponibles() {
+      String borde = "+-------+------------------------------+----------------------+--------+----------+";
+
       System.out.println("----------------------------------------------");
-      System.out.println("M A T E R I A L  D I S P O N I B L E");
+      System.out.println("M A T E R I A L   D I S P O N I B L E");
+      System.out.println("----------------------------------------------");
+
       if (lenItems > 0) {
-         System.out.println("----------------------------------------------");
+         boolean hayDisponibles = false;
+
+         System.out.println(borde);
+         System.out.printf("| %-5s | %-28s | %-20s | %-6s | %-8s |\n",
+               "ID", "TÍTULO", "AUTOR", "AÑO", "TIPO");
+         System.out.println(borde);
+
          for (int i = 0; i < lenItems; i++) {
             if (items[i].getEstado() == EstadoItem.DISPONIBLE) {
-               System.out.println(items[i]);
+               System.out.println(items[i]); // Llama automáticamente a tu toString() formateado
+               hayDisponibles = true;
             }
          }
+
+         if (!hayDisponibles) {
+            System.out.printf("| %-77s |\n", "No hay material disponible en este momento.");
+         }
+         System.out.println(borde);
       } else {
-         System.out.println("----------------------------------------------");
          System.out.println("Base de datos sin material registrado");
       }
    }

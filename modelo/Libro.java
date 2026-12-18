@@ -43,17 +43,36 @@ public class Libro extends ItemBiblioteca {
 
     @Override
     public boolean prestar(Usuario u) {
+        this.setEstado(EstadoItem.PRESTADO);
+        u.setPrestados(u.getPrestados()[u.getLenPrestados()] = this);
+        u.setLenPrestados(u.getLenPrestados() + 1);
         return true;
     }
 
     @Override
     public boolean devolver(Usuario u) {
+        this.setEstado(EstadoItem.DISPONIBLE);
+        u.setPrestados(u.getPrestados()[u.getLenPrestados()]);
+        u.setLenPrestados(u.getLenPrestados() - 1);
         return true;
     }
 
     @Override
     public String toString() {
-        return super.getId() + " - " + super.getTitulo() + " - " + this.getAutor() + " - " + super.getAnnio()
-                + " - LIBRO";
+        String titulo = limitarTexto(super.getTitulo(), 28);
+        String autor = limitarTexto(this.getAutor(), 20);
+
+        return String.format("| %-5s | %-28s | %-20s | %-6d | %-8s |",
+                super.getId(),
+                titulo,
+                autor,
+                super.getAnnio(),
+                "LIBRO");
+    }
+
+    private String limitarTexto(String texto, int max) {
+        if (texto == null)
+            return "";
+        return texto.length() > max ? texto.substring(0, max - 3) + "..." : texto;
     }
 }

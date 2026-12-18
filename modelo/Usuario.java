@@ -6,6 +6,7 @@ public class Usuario {
     private String nombre;
     private String email;
     private ItemBiblioteca[] prestados = new ItemBiblioteca[3];
+    private int lenPrestados = 0;
 
     public Usuario(String nombre, String email) {
         this.id = contador++;
@@ -29,6 +30,10 @@ public class Usuario {
         return prestados;
     }
 
+    public int getLenPrestados() {
+        return lenPrestados;
+    }
+
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
@@ -37,7 +42,11 @@ public class Usuario {
         this.email = email;
     }
 
-    public void setPrestados(ItemBiblioteca[] prestados) {
-        this.prestados = prestados;
+    public void setPrestados(ItemBiblioteca prestado) {
+        this.prestados[lenPrestados] = prestado;
+    }
+
+    public void setLenPrestados(int lenPrestados) {
+        this.lenPrestados = lenPrestados;
     }
 }
